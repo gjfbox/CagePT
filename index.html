@@ -7,6 +7,12 @@
   <title>CagePT — Actual Cardboard</title>
   <link rel="stylesheet" href="./style.css?v=2">
   <script type="module" src="./app.mjs?v=2"></script>
+  <style>
+    #external-clips ~ details { margin-block: .5rem; border: 1px solid var(--line); border-radius: .55rem; }
+    #external-clips ~ details summary { cursor: pointer; padding: .75rem; min-height: 44px; }
+    #external-clips ~ details iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; }
+    #external-clips ~ details p { margin-inline: .75rem; }
+  </style>
 </head>
 <body>
   <header class="top"><div class="frame masthead">
@@ -60,13 +66,36 @@
         <p class="hint sound-note" id="sound-status" role="status"></p>
         <section class="sound-note sound-group" aria-labelledby="external-clips">
           <h3 id="external-clips">Hear Nicolas Cage</h3>
+          <p class="hint">Official Lionsgate clips. Open a title, then tap play.</p>
+          <details name="cage-clips">
+            <summary>I Am Javi</summary>
+            <iframe title="I Am Javi — official Lionsgate clip" data-clip="DrW1x64KYIs" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <p class="hint"><a href="https://www.youtube.com/watch?v=DrW1x64KYIs">Open on YouTube</a></p>
+          </details>
+          <details name="cage-clips">
+            <summary>You Can’t Quit</summary>
+            <iframe title="You Can’t Quit — official Lionsgate clip" data-clip="5JC_zCCv40U" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <p class="hint"><a href="https://www.youtube.com/watch?v=5JC_zCCv40U">Open on YouTube</a></p>
+          </details>
           <p class="hint"><a href="https://www.101soundboards.com/boards/85513-nicolas-cage-soundboard/">Open the fan soundboard on 101 Soundboards</a></p>
           <p class="hint"><a href="https://www.myinstants.com/en/search/?name=Nicolas+cage">Browse Cage sound buttons on Myinstants</a></p>
-          <p class="hint"><a href="https://www.youtube.com/watch?v=DrW1x64KYIs">Watch the official Lionsgate clip on YouTube</a></p>
         </section>
       </aside>
     </div>
     <footer>Unofficial Nicolas Cage parody. Scripted replies. Browser dictation may use your browser provider's speech service.</footer>
   </main>
+  <script type="module">
+    for (const clip of document.querySelectorAll('details[name="cage-clips"]')) {
+      const player = clip.querySelector("iframe");
+      clip.addEventListener("toggle", () => {
+        if (clip.open) {
+          document.getElementById("stop").click();
+          player.src = `https://www.youtube-nocookie.com/embed/${player.dataset.clip}?playsinline=1`;
+        } else {
+          player.removeAttribute("src");
+        }
+      });
+    }
+  </script>
 </body>
 </html>
