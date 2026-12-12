@@ -55,3 +55,10 @@ footer { padding: 1.25rem 0 2rem; line-height: 1.5; }
 }
 #effect-player { display: block; width: calc(100% - 2rem); margin: 0 1rem 1rem; }
 #effect-player[hidden] { display: none; }
+
+.chat .bubble.media { width: min(100%, 28rem); }
+.media .clip-frame { display: block; border: 0; margin-block: .4rem; }
+.clip-frame.audio { width: 110px; height: 200px; }
+.clip-frame.video { width: 100%; min-height: 200px; aspect-ratio: 16 / 9; }
+.media a { color: var(--gold); }
+.chat .panel-head [hidden] { display: none; }

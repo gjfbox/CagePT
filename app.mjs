@@ -1,11 +1,13 @@
 import { composeReply, models } from "./replies.mjs?v=2";
 import { soundboard } from "./sounds.mjs?v=2";
 import { makeEffect } from "./effects.mjs?v=2";
+import { audioClips, matchClip, videoClips } from "./clips.mjs?v=3";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
 const prompt = byId("prompt");
 const model = byId("model");
+const mode = byId("mode");
 const mic = byId("mic");
 const speak = byId("speak");
 const voiceStatus = byId("voice-status");
@@ -101,7 +103,46 @@ function appendMessage(label, text, kind) {
   heading.textContent = label;
   bubble.append(heading, document.createTextNode(text));
   messages.append(bubble);
+  return bubble;
 }
+
+function appendClip(input, format) {
+  const video = format === "video";
+  const { clip, score } = matchClip(input, video ? videoClips : audioClips);
+  const label = video ? "Video" : "Audio";
+  const bubble = appendMessage("CagePT · " + label, score ? clip.label : "Wild card · " + clip.label, "oracle");
+  bubble.classList.add("media");
+
+  const frame = document.createElement("iframe");
+  frame.className = "clip-frame " + format;
+  frame.title = clip.label + (video ? " — Lionsgate" : " — Myinstants");
+  frame.loading = "lazy";
+  frame.referrerPolicy = "strict-origin-when-cross-origin";
+  if (video) {
+    frame.allow = "encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.src = "https://www.youtube-nocookie.com/embed/" + clip.id + "?playsinline=1";
+  } else {
+    frame.src = "https://www.myinstants.com/instant/" + clip.id + "/embed/";
+  }
+
+  const source = document.createElement("a");
+  source.href = video
+    ? "https://www.youtube.com/watch?v=" + clip.id
+    : "https://www.myinstants.com/en/instant/" + clip.id + "/";
+  source.textContent = video ? "Open on YouTube" : "Open on Myinstants";
+  bubble.append(frame, source);
+}
+
+function syncMode() {
+  const textMode = mode.value === "text";
+  byId("style-control").hidden = !textMode;
+  speak.closest("label").hidden = !textMode;
+  replay.hidden = !textMode;
+}
+
+mode.addEventListener("change", syncMode);
+syncMode();
 
 byId("composer").addEventListener("submit", event => {
   event.preventDefault();
@@ -112,13 +153,17 @@ byId("composer").addEventListener("submit", event => {
   }
   voiceStatus.textContent = "";
   appendMessage("You", input, "user");
-  const reply = composeReply(input, model.value, turn++);
-  lastReply = reply;
-  replay.disabled = !canNarrate;
-  appendMessage(`CagePT · ${models[model.value].label}`, reply, "oracle");
+  stopAudio();
+  if (mode.value === "text") {
+    lastReply = composeReply(input, model.value, turn++);
+    replay.disabled = !canNarrate;
+    appendMessage("CagePT · " + models[model.value].label, lastReply, "oracle");
+    if (speak.checked) narrate(lastReply, voiceStatus);
+  } else {
+    appendClip(input, mode.value);
+  }
   prompt.value = "";
   messages.scrollTop = messages.scrollHeight;
-  if (speak.checked) narrate(reply, voiceStatus);
   prompt.focus();
 });
 

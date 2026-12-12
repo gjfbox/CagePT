@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151310">
   <title>CagePT — Actual Cardboard</title>
-  <link rel="stylesheet" href="./style.css?v=2">
-  <script type="module" src="./app.mjs?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./app.mjs?v=3"></script>
   <style>
     #external-clips ~ details { margin-block: .5rem; border: 1px solid var(--line); border-radius: .55rem; }
     #external-clips ~ details summary { cursor: pointer; padding: .75rem; min-height: 44px; }
@@ -29,7 +29,12 @@
       <section class="panel chat" aria-labelledby="chat-title">
         <div class="panel-head">
           <h2 id="chat-title">Cage Chat</h2>
-          <label class="model">Model <select id="model">
+          <label class="model">Reply mode <select id="mode">
+            <option value="audio">Audio</option>
+            <option value="video">Video</option>
+            <option value="text">Text</option>
+          </select></label>
+          <label class="model" id="style-control" hidden>Text style <select id="model">
             <option value="standard">Standard</option>
             <option value="unhinged">Unhinged</option>
             <option value="reasoning">Deep Reasoning</option>
@@ -42,7 +47,7 @@
         <div class="suggestions" aria-label="Try a prompt">
           <button type="button">What should I eat?</button>
           <button type="button">Help me pick a gift</button>
-          <button type="button">Tell me a joke</button>
+          <button type="button">Should I quit my job?</button>
         </div>
         <form id="composer">
           <label for="prompt">Your message</label>
@@ -52,7 +57,7 @@
           </div>
           <div class="voice-controls">
             <button type="button" id="mic" aria-pressed="false">Dictate</button>
-            <label><input type="checkbox" id="speak"> Read replies aloud</label>
+            <label><input type="checkbox" id="speak"> Read text replies aloud</label>
             <button type="button" id="replay" disabled>Play last reply</button>
           </div>
           <p class="hint" id="voice-status" role="status"></p>
