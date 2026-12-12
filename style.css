@@ -10,21 +10,16 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.frame { width: min(100% - 2rem, 70rem); margin-inline: auto; }
-.top { border-bottom: 1px solid var(--line); }
-.masthead { min-height: 4.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.brand { color: inherit; font: bold 1.65rem Georgia, serif; text-decoration: none; }
-.brand span, .eyebrow { color: var(--gold); }
-.edition, .eyebrow { font-size: .68rem; letter-spacing: .16em; font-weight: 750; }
-.edition { color: var(--muted); text-align: right; }
-.hero { padding: clamp(2rem, 6vw, 5rem) 0 2rem; }
-h1 { margin: .25em 0; font: normal clamp(3rem, 10vw, 7rem)/.9 Georgia, serif; letter-spacing: -.065em; }
-h1 em { color: var(--gold); }
-.intro { color: var(--muted); margin-bottom: 0; }
-.layout { display: grid; gap: 1rem; align-items: start; }
+.frame { width: min(100% - 2rem, 52rem); margin-inline: auto; }
+.top { border-bottom: 1px solid #514435; background: #181510; }
+.masthead { min-height: 3.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { color: inherit; font: bold 1.55rem Georgia, serif; text-decoration: none; }
+.brand span { color: var(--gold); }
+.utility-link { color: var(--muted); font-size: .85rem; text-underline-offset: .2em; padding-block: .75rem; }
+.layout { display: grid; gap: .85rem; margin-top: clamp(.85rem, 3vw, 2rem); }
 .panel { min-width: 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); overflow: hidden; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: 1rem; border-bottom: 1px solid var(--line); }
-h2 { margin: 0; font: 1.45rem Georgia, serif; }
+h1 { margin: 0; font: clamp(1.4rem, 4vw, 1.85rem) Georgia, serif; }
 button, select, input { font: inherit; }
 button, select, input:not([type=checkbox]) { background: #171410; color: inherit; border: 1px solid var(--line); border-radius: .55rem; min-height: 44px; padding: .45rem .7rem; }
 button { cursor: pointer; }
@@ -33,12 +28,14 @@ button:disabled { opacity: .6; cursor: default; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .gold { background: var(--gold); color: #1d1408; font-weight: bold; border-color: var(--gold); }
 .model, .hint, footer { color: var(--muted); font-size: .85rem; }
-.messages { padding: 1rem; min-height: 13rem; max-height: 26rem; overflow: auto; display: flex; flex-direction: column; gap: .75rem; }
+.messages { padding: 1rem; min-height: 10rem; max-height: min(54dvh, 34rem); overflow: auto; display: flex; flex-direction: column; gap: .75rem; }
 .bubble { width: fit-content; max-width: 100%; margin: 0; padding: .7rem .9rem; border-radius: .7rem; background: #32291d; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
 .bubble strong { display: block; font-size: .75rem; color: var(--gold); }
 .bubble.user { align-self: flex-end; background: #171410; }
 .suggestions, .voice-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.suggestions { padding: 0 1rem 1rem; }
+.suggestions { padding: 0 1rem .85rem; }
+.suggestions[hidden] { display: none; }
+.suggestions button { border-radius: 1.5rem; }
 .suggestions button, .voice-controls, #stop { font-size: .8rem; }
 #composer { padding: 1rem; border-top: 1px solid var(--line); }
 #composer > label { display: block; font-size: .8rem; margin-bottom: .4rem; }
@@ -51,12 +48,16 @@ button:disabled { opacity: .6; cursor: default; }
 .sound-group button { display: block; width: 100%; text-align: left; margin-top: .4rem; }
 footer { padding: 1.25rem 0 2rem; line-height: 1.5; }
 @media (min-width: 48rem) {
-  .layout { grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); }
+  .messages { min-height: 13rem; }
 }
 #effect-player { display: block; width: calc(100% - 2rem); margin: 0 1rem 1rem; }
 #effect-player[hidden] { display: none; }
 
-.chat .bubble.media { width: min(100%, 28rem); }
+.chat .bubble.media { width: min(100%, 36rem); }
+.reaction-line { margin: .45rem 0; color: var(--muted); }
+.soundboard > summary { cursor: pointer; min-height: 44px; padding: .8rem 1rem; font-weight: 650; }
+.soundboard[open] > summary { border-bottom: 1px solid var(--line); }
+.sound-tools { padding: .75rem 1rem 0; }
 .media .clip-frame { display: block; border: 0; margin-block: .4rem; }
 .clip-frame.audio { width: 110px; height: 200px; }
 .clip-frame.video { width: 100%; min-height: 200px; aspect-ratio: 16 / 9; }

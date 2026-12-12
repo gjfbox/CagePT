@@ -7,7 +7,7 @@ test("replies match food, gifts, jokes and greetings", () => {
   assert.match(composeReply("Pick a gift", "standard"), /flashlight/);
   assert.match(composeReply("Tell me a joke", "standard"), /theremin/);
   assert.match(composeReply("Hello", "standard"), /enemy/);
-  assert.match(composeReply("Help me organize", "standard"), /next move/);
+  assert.match(composeReply("Help me organize", "standard"), /Wicker Plan/);
 });
 
 test("each model adds its own style and invalid models fall back", () => {

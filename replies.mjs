@@ -7,16 +7,28 @@ export const models = Object.freeze({
 
 const scenes = [
   [/\b(food|eat|dinner|lunch|snack|cook)\b/i, [
-    "Make a grilled cheese. Low heat. Patience. Then cut it open like you just found a clue inside the mayor.",
-    "Open the refrigerator. Look the leftover rice in the eye. Tell it tonight it becomes fried rice or it dies as evidence.",
+    "Gone in Sixty Slices. Make a grilled cheese, cut it diagonally, and give the first half a 60-second head start.",
+    "The Unbearable Weight of Massive Leftovers. Fry the rice with an egg and whatever vegetables look like they still believe in you.",
   ]],
   [/\b(gift|present|elephant)\b/i, [
-    "Buy a tiny flashlight. Put it in a huge box. When they ask why, lean in and whisper, “For the second basement.”",
-    "Get a thrift-store portrait of an anonymous man. Tape a note to the back that says, “He remembers.” Under twenty bucks. Overwhelming presence.",
+    "Con Hare rules. Put a tiny flashlight back in a huge box. Add a note that says, “For the second basement.”",
+    "National Thrift Treasure. Find a strange portrait, hide a clue on the back, and let twenty dollars feel like a heist budget.",
+  ]],
+  [/\b(bee|bees|hive)\b/i, [
+    "The Wicker Plan. Leave the hive alone and give the bees what every great actor deserves: room to work.",
+    "Not the Bees: a one-act play about why the picnic moved indoors.",
+  ]],
+  [/\b(bunny|rabbit|box|package)\b/i, [
+    "Con Hare. The bunny has returned to the box. The box would like a window seat.",
+    "The Unbearable Weight of Massive Cardboard. Shake it once. If it shakes back, leave a forwarding address.",
+  ]],
+  [/\b(treasure|declaration|heist|clue)\b/i, [
+    "National Treasure Hunt. Start with the junk drawer. The Declaration is probably under the expired coupons.",
+    "Gone in Sixty Seconds. That’s how long I spent checking my pockets before accusing the museum.",
   ]],
   [/\b(joke|funny|laugh)\b/i, [
-    "I bought a theremin to play at funerals. Turns out the instrument was fine. It was my availability that people found alarming.",
-    "My dentist said I grind my teeth. I said, “Doctor. Those teeth are rehearsing.”",
+    "Ghost Writer? I bought a theremin to play at funerals. Turns out the instrument was fine. It was my availability that people found alarming.",
+    "Vampire’s Kiss, sponsored by my dentist. She said I grind my teeth. I said, “Doctor. Those teeth are rehearsing.”",
   ]],
   [/\b(hi|hello|hey)\b/i, [
     "Hello. I was alone in this room for three minutes and somehow made an enemy.",
@@ -24,9 +36,9 @@ const scenes = [
   ]],
 ];
 const fallback = [
-  "Give me the next move in five words. Write it down. Circle it once. If you circle it twice, we have a cult.",
-  "Set a five-minute timer and do the easiest part. We can turn off the lights and pace the kitchen after.",
-  "Pick one thing you can do before the kettle boils. Put your whole soul into it. If it's an email, just put your name.",
+  "The Wicker Plan. Write the next move in five words. Circle it once. If you circle it twice, we have a cult.",
+  "Face/Off with your to-do list. Set a five-minute timer and do the easiest part. Save the identity crisis for after.",
+  "Adaptation, but the screenplay is your afternoon. Pick one thing you can do before the kettle boils. Give it top billing.",
 ];
 
 export function composeReply(prompt, model, turn = 0) {

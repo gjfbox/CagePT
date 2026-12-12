@@ -1,5 +1,6 @@
-import { composeReply, models } from "./replies.mjs?v=2";
+import { composeReply, models } from "./replies.mjs?v=3";
 import { soundboard } from "./sounds.mjs?v=2";
+import { planReply, clipRiff } from "./director.mjs?v=1";
 import { makeEffect } from "./effects.mjs?v=2";
 import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=8";
 
@@ -20,6 +21,7 @@ let turn = 0;
 let videoTurn = 0;
 let stopPlayback = () => {};
 let lastReply = "";
+let previousRequest;
 
 function stopAudio() {
   stopPlayback();
@@ -98,7 +100,7 @@ byId("stop").addEventListener("click", stopAudio);
 replay.addEventListener("click", () => narrate(lastReply, voiceStatus));
 
 function appendMessage(label, text, kind) {
-  const bubble = document.createElement("p");
+  const bubble = document.createElement("div");
   bubble.classList.add("bubble", kind);
   const heading = document.createElement("strong");
   heading.textContent = label;
@@ -115,6 +117,13 @@ function appendClip(input, format) {
   const caption = video ? title + " · " + (clip.end - clip.start) + " sec · " + clip.source : title;
   const bubble = appendMessage("CagePT · " + label, caption, "oracle");
   bubble.classList.add("media");
+  const riff = clipRiff(clip.label);
+  if (riff) {
+    const line = document.createElement("p");
+    line.className = "reaction-line";
+    line.textContent = riff;
+    bubble.append(line);
+  }
 
   const frame = document.createElement("iframe");
   frame.className = "clip-frame " + format;
@@ -144,14 +153,51 @@ function appendClip(input, format) {
 }
 
 function syncMode() {
-  const textMode = mode.value === "text";
-  byId("style-control").hidden = !textMode;
+  const textMode = mode.value === "text" || mode.value === "auto";
+  byId("style-control").hidden = mode.value !== "text";
   speak.closest("label").hidden = !textMode;
   replay.hidden = !textMode;
 }
 
 mode.addEventListener("change", syncMode);
 syncMode();
+
+function renderFollowUps(request) {
+  const followUps = byId("follow-ups");
+  const options = [
+    ...(request.format === "audio" ? [] : [["Another take", request.format]]),
+    ...[["Audio", "audio"], ["Video", "video"], ["Text", "text"]]
+      .filter(([, format]) => format !== request.format),
+  ];
+  followUps.replaceChildren(...options.map(([label, format]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", () => respond(request.topic, format, label));
+    return button;
+  }));
+  followUps.hidden = false;
+}
+
+function respond(input, preference, display = input) {
+  const request = planReply(input, preference, previousRequest);
+  previousRequest = request;
+  voiceStatus.textContent = "";
+  appendMessage("You", display, "user");
+  stopAudio();
+  if (request.format === "text") {
+    lastReply = composeReply(request.topic, model.value, turn++);
+    replay.disabled = !canNarrate;
+    appendMessage("CagePT · " + models[model.value].label, lastReply, "oracle");
+    if (speak.checked) narrate(lastReply, voiceStatus);
+  } else {
+    appendClip(request.topic, request.format);
+  }
+  byId("starters").hidden = true;
+  renderFollowUps(request);
+  messages.scrollTop = messages.scrollHeight;
+  prompt.focus();
+}
 
 byId("composer").addEventListener("submit", event => {
   event.preventDefault();
@@ -160,28 +206,25 @@ byId("composer").addEventListener("submit", event => {
     voiceStatus.textContent = "Enter a message to send.";
     return;
   }
-  voiceStatus.textContent = "";
-  appendMessage("You", input, "user");
-  stopAudio();
-  if (mode.value === "text") {
-    lastReply = composeReply(input, model.value, turn++);
-    replay.disabled = !canNarrate;
-    appendMessage("CagePT · " + models[model.value].label, lastReply, "oracle");
-    if (speak.checked) narrate(lastReply, voiceStatus);
-  } else {
-    appendClip(input, mode.value);
-  }
   prompt.value = "";
-  messages.scrollTop = messages.scrollHeight;
-  prompt.focus();
+  respond(input, mode.value);
 });
 
-for (const button of document.querySelectorAll(".suggestions button")) {
+for (const button of document.querySelectorAll("#starters button")) {
   button.addEventListener("click", () => {
-    prompt.value = button.textContent;
-    prompt.focus();
+    prompt.value = "";
+    respond(button.dataset.prompt, mode.value);
   });
 }
+
+const soundboardPanel = byId("soundboard");
+document.querySelector(".utility-link").addEventListener("click", () => { soundboardPanel.open = true; });
+soundboardPanel.addEventListener("toggle", () => {
+  if (!soundboardPanel.open) {
+    stopAudio();
+    for (const clip of soundboardPanel.querySelectorAll("details[open]")) clip.open = false;
+  }
+});
 
 const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition;
 speak.disabled = !canNarrate;

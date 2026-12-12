@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151310">
   <title>CagePT — Actual Cardboard</title>
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./app.mjs?v=8"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script type="module" src="./app.mjs?v=9"></script>
   <style>
     #external-clips ~ details { margin-block: .5rem; border: 1px solid var(--line); border-radius: .55rem; }
     #external-clips ~ details summary { cursor: pointer; padding: .75rem; min-height: 44px; }
@@ -17,19 +17,15 @@
 <body>
   <header class="top"><div class="frame masthead">
     <a class="brand" href="./">Cage<span>PT</span></a>
-    <span class="edition">THE PARODY EDITION</span>
+    <a class="utility-link" href="#soundboard">Soundboard</a>
   </div></header>
   <main class="frame">
-    <section class="hero" aria-labelledby="title">
-      <p class="eyebrow">ARTIFICIAL INTELLIGENCE. ACTUAL CARDBOARD.</p>
-      <h1 id="title">Small problems.<br><em>Unreasonable stakes.</em></h1>
-      <p class="intro">Ask for dinner ideas. Get the emotional intensity of a man defusing a bomb in a velvet jacket.</p>
-    </section>
     <div class="layout">
       <section class="panel chat" aria-labelledby="chat-title">
         <div class="panel-head">
-          <h2 id="chat-title">Cage Chat</h2>
+          <h1 id="chat-title">Cage Chat</h1>
           <label class="model">Reply mode <select id="mode">
+            <option value="auto">Auto</option>
             <option value="audio">Audio</option>
             <option value="video">Video</option>
             <option value="text">Text</option>
@@ -42,17 +38,18 @@
           </select></label>
         </div>
         <div id="messages" class="messages" role="log" aria-label="Conversation" tabindex="0">
-          <p class="bubble oracle"><strong>CagePT</strong>Tell me what you need. I have one legal pad, three coffees, and a deeply personal grudge against indecision.</p>
+          <p class="bubble oracle"><strong>CagePT</strong>What’s the situation? I’ll find a Cage clip or give you a line of my own.</p>
         </div>
-        <div class="suggestions" aria-label="Try a prompt">
-          <button type="button">What should I eat?</button>
-          <button type="button">Help me pick a gift</button>
-          <button type="button">What’s in the box?</button>
+        <div class="suggestions" id="starters" aria-label="Try a prompt">
+          <button type="button" data-prompt="What should I eat for dinner?">Gone in Sixty Slices</button>
+          <button type="button" data-prompt="Show me the bunny in the box">Con Hare</button>
+          <button type="button" data-prompt="Let me hear Not the Bees">Not the Bees</button>
         </div>
+        <div class="suggestions" id="follow-ups" aria-label="Continue the conversation" hidden></div>
         <form id="composer">
           <label for="prompt">Your message</label>
           <div class="compose-row">
-            <input id="prompt" maxlength="500" placeholder="Ask the cardboard oracle…" required>
+            <input id="prompt" maxlength="500" placeholder="Ask CagePT or request a clip…" required>
             <button class="gold" type="submit">Send</button>
           </div>
           <div class="voice-controls">
@@ -63,8 +60,9 @@
           <p class="hint" id="voice-status" role="status"></p>
         </form>
       </section>
-      <aside class="panel soundboard" aria-labelledby="sounds-title">
-        <div class="panel-head"><h2 id="sounds-title">Soundboard</h2><button type="button" id="stop">Stop audio</button></div>
+      <details class="panel soundboard" id="soundboard">
+        <summary>Soundboard</summary>
+        <div class="sound-tools"><button type="button" id="stop">Stop audio</button></div>
         <p class="hint sound-note">Original parody lines in a generic browser voice, plus sound effects.</p>
         <div id="sounds"></div>
         <audio id="effect-player" controls hidden aria-label="Soundboard audio"></audio>
@@ -81,9 +79,9 @@
           <p class="hint"><a href="https://www.101soundboards.com/boards/85513-nicolas-cage-soundboard/">Open the fan soundboard on 101 Soundboards</a></p>
           <p class="hint"><a href="https://www.myinstants.com/en/search/?name=Nicolas+cage">Browse Cage sound buttons on Myinstants</a></p>
         </section>
-      </aside>
+      </details>
     </div>
-    <footer>Unofficial Nicolas Cage parody. Scripted replies. Browser dictation may use your browser provider's speech service.</footer>
+    <footer>Unofficial Nicolas Cage parody. Browser dictation may use your browser provider's speech service.</footer>
   </main>
   <script type="module">
     import { videoClips, videoEmbedUrl } from "./clips.mjs?v=8";
