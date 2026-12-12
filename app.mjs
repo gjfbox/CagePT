@@ -1,7 +1,7 @@
 import { composeReply, models } from "./replies.mjs?v=2";
 import { soundboard } from "./sounds.mjs?v=2";
 import { makeEffect } from "./effects.mjs?v=2";
-import { audioClips, matchClip, videoClips } from "./clips.mjs?v=3";
+import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=4";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
@@ -17,6 +17,7 @@ const player = byId("effect-player");
 const replay = byId("replay");
 const canNarrate = Boolean(synthesis && window.SpeechSynthesisUtterance);
 let turn = 0;
+let videoTurn = 0;
 let stopPlayback = () => {};
 let lastReply = "";
 
@@ -108,29 +109,31 @@ function appendMessage(label, text, kind) {
 
 function appendClip(input, format) {
   const video = format === "video";
-  const { clip, score } = matchClip(input, video ? videoClips : audioClips);
+  const { clip, score } = matchClip(input, video ? videoClips : audioClips, video ? videoTurn++ : 0);
   const label = video ? "Video" : "Audio";
-  const bubble = appendMessage("CagePT · " + label, score ? clip.label : "Wild card · " + clip.label, "oracle");
+  const title = (score ? "" : "Wild card · ") + clip.label;
+  const caption = video ? title + " · " + (clip.end - clip.start) + " sec · " + clip.publisher : title;
+  const bubble = appendMessage("CagePT · " + label, caption, "oracle");
   bubble.classList.add("media");
 
   const frame = document.createElement("iframe");
   frame.className = "clip-frame " + format;
-  frame.title = clip.label + (video ? " — Lionsgate" : " — Myinstants");
+  frame.title = clip.label + (video ? " — " + clip.publisher : " — Myinstants");
   frame.loading = "lazy";
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   if (video) {
     frame.allow = "encrypted-media; picture-in-picture";
     frame.allowFullscreen = true;
-    frame.src = "https://www.youtube-nocookie.com/embed/" + clip.id + "?playsinline=1";
+    frame.src = videoEmbedUrl(clip);
   } else {
     frame.src = "https://www.myinstants.com/instant/" + clip.id + "/embed/";
   }
 
   const source = document.createElement("a");
   source.href = video
-    ? "https://www.youtube.com/watch?v=" + clip.id
+    ? "https://www.youtube.com/watch?v=" + clip.id + "&t=" + clip.start + "s"
     : "https://www.myinstants.com/en/instant/" + clip.id + "/";
-  source.textContent = video ? "Open on YouTube" : "Open on Myinstants";
+  source.textContent = video ? "Open full source on YouTube" : "Open on Myinstants";
   bubble.append(frame, source);
 }
 
