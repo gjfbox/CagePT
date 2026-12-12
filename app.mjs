@@ -1,7 +1,5 @@
 import { composeReply, models } from "./replies.mjs?v=3";
-import { soundboard } from "./sounds.mjs?v=2";
 import { planReply, clipRiff } from "./director.mjs?v=1";
-import { makeEffect } from "./effects.mjs?v=2";
 import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=8";
 
 const byId = id => document.getElementById(id);
@@ -12,21 +10,16 @@ const mode = byId("mode");
 const mic = byId("mic");
 const speak = byId("speak");
 const voiceStatus = byId("voice-status");
-const soundStatus = byId("sound-status");
 const synthesis = window.speechSynthesis;
-const player = byId("effect-player");
 const replay = byId("replay");
 const canNarrate = Boolean(synthesis && window.SpeechSynthesisUtterance);
 let turn = 0;
 let videoTurn = 0;
-let stopPlayback = () => {};
 let lastReply = "";
 let previousRequest;
 
 function stopAudio() {
-  stopPlayback();
-  stopPlayback = () => {};
-  soundStatus.textContent = "";
+  synthesis?.cancel();
 }
 
 function narrate(text, status) {
@@ -43,60 +36,10 @@ function narrate(text, status) {
       status.textContent = "Browser narration could not play. Try your phone’s main browser.";
     }
   };
-  stopPlayback = () => synthesis.cancel();
   synthesis.resume();
   synthesis.speak(utterance);
 }
 
-async function playClip(clip, source) {
-  if (!source) {
-    narrate(clip.text, soundStatus);
-    return;
-  }
-
-  stopAudio();
-  let stopped = false;
-  stopPlayback = () => {
-    stopped = true;
-    player.pause();
-    player.hidden = true;
-  };
-  player.hidden = false;
-  player.src = source;
-  try {
-    await player.play();
-  } catch {
-    if (!stopped) soundStatus.textContent = "Tap play on the audio controls to retry.";
-  }
-}
-
-for (const { category, clips } of soundboard) {
-  const group = document.createElement("section");
-  group.className = "sound-group";
-  const title = document.createElement("h3");
-  title.textContent = category;
-  group.append(title);
-  for (const clip of clips) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = clip.label;
-    const source = clip.src || (clip.notes && URL.createObjectURL(makeEffect(clip.notes)));
-    if (!source && !canNarrate) {
-      button.disabled = true;
-      button.title = "Browser narration is unavailable";
-    }
-    button.addEventListener("click", () => playClip(clip, source));
-    group.append(button);
-    if (clip.credit) {
-      const credit = document.createElement("p");
-      credit.className = "hint";
-      credit.textContent = clip.credit;
-      group.append(credit);
-    }
-  }
-  byId("sounds").append(group);
-}
-byId("stop").addEventListener("click", stopAudio);
 replay.addEventListener("click", () => narrate(lastReply, voiceStatus));
 
 function appendMessage(label, text, kind) {
@@ -156,7 +99,7 @@ function syncMode() {
   const textMode = mode.value === "text" || mode.value === "auto";
   byId("style-control").hidden = mode.value !== "text";
   speak.closest("label").hidden = !textMode;
-  replay.hidden = !textMode;
+  replay.hidden = !textMode || !lastReply || !canNarrate;
 }
 
 mode.addEventListener("change", syncMode);
@@ -188,6 +131,7 @@ function respond(input, preference, display = input) {
   if (request.format === "text") {
     lastReply = composeReply(request.topic, model.value, turn++);
     replay.disabled = !canNarrate;
+    syncMode();
     appendMessage("CagePT · " + models[model.value].label, lastReply, "oracle");
     if (speak.checked) narrate(lastReply, voiceStatus);
   } else {
@@ -216,15 +160,6 @@ for (const button of document.querySelectorAll("#starters button")) {
     respond(button.dataset.prompt, mode.value);
   });
 }
-
-const soundboardPanel = byId("soundboard");
-document.querySelector(".utility-link").addEventListener("click", () => { soundboardPanel.open = true; });
-soundboardPanel.addEventListener("toggle", () => {
-  if (!soundboardPanel.open) {
-    stopAudio();
-    for (const clip of soundboardPanel.querySelectorAll("details[open]")) clip.open = false;
-  }
-});
 
 const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition;
 speak.disabled = !canNarrate;

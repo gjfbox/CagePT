@@ -3,100 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151310">
-  <title>CagePT — Actual Cardboard</title>
-  <link rel="stylesheet" href="./style.css?v=4">
-  <script type="module" src="./app.mjs?v=9"></script>
-  <style>
-    #external-clips ~ details { margin-block: .5rem; border: 1px solid var(--line); border-radius: .55rem; }
-    #external-clips ~ details summary { cursor: pointer; padding: .75rem; min-height: 44px; }
-    #external-clips ~ details iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; }
-    #external-clips ~ details p { margin-inline: .75rem; }
-  </style>
+  <meta name="theme-color" content="#f5f6f7">
+  <title>CagePT</title>
+  <link rel="stylesheet" href="./style.css?v=5">
+  <script type="module" src="./app.mjs?v=10"></script>
 </head>
 <body>
-  <header class="top"><div class="frame masthead">
-    <a class="brand" href="./">Cage<span>PT</span></a>
-    <a class="utility-link" href="#soundboard">Soundboard</a>
-  </div></header>
   <main class="frame">
-    <div class="layout">
-      <section class="panel chat" aria-labelledby="chat-title">
-        <div class="panel-head">
-          <h1 id="chat-title">Cage Chat</h1>
-          <label class="model">Reply mode <select id="mode">
-            <option value="auto">Auto</option>
-            <option value="audio">Audio</option>
-            <option value="video">Video</option>
-            <option value="text">Text</option>
-          </select></label>
-          <label class="model" id="style-control" hidden>Text style <select id="model">
-            <option value="standard">Standard</option>
-            <option value="unhinged">Unhinged</option>
-            <option value="reasoning">Deep Reasoning</option>
-            <option value="enterprise">Enterprise</option>
-          </select></label>
+    <section class="chat" aria-labelledby="chat-title">
+      <div class="panel-head">
+        <h1 id="chat-title">CagePT</h1>
+        <div class="chat-settings">
+          <label class="model">Reply mode
+            <select id="mode">
+              <option value="auto">Auto</option>
+              <option value="audio">Audio</option>
+              <option value="video">Video</option>
+              <option value="text">Text</option>
+            </select>
+          </label>
+          <label class="model" id="style-control" hidden>Text style
+            <select id="model">
+              <option value="standard">Standard</option>
+              <option value="unhinged">Unhinged</option>
+              <option value="reasoning">Deep Reasoning</option>
+              <option value="enterprise">Enterprise</option>
+            </select>
+          </label>
         </div>
-        <div id="messages" class="messages" role="log" aria-label="Conversation" tabindex="0">
-          <p class="bubble oracle"><strong>CagePT</strong>What’s the situation? I’ll find a Cage clip or give you a line of my own.</p>
-        </div>
-        <div class="suggestions" id="starters" aria-label="Try a prompt">
-          <button type="button" data-prompt="What should I eat for dinner?">Gone in Sixty Slices</button>
-          <button type="button" data-prompt="Show me the bunny in the box">Con Hare</button>
-          <button type="button" data-prompt="Let me hear Not the Bees">Not the Bees</button>
-        </div>
-        <div class="suggestions" id="follow-ups" aria-label="Continue the conversation" hidden></div>
-        <form id="composer">
-          <label for="prompt">Your message</label>
-          <div class="compose-row">
-            <input id="prompt" maxlength="500" placeholder="Ask CagePT or request a clip…" required>
-            <button class="gold" type="submit">Send</button>
-          </div>
-          <div class="voice-controls">
-            <button type="button" id="mic" aria-pressed="false">Dictate</button>
-            <label><input type="checkbox" id="speak"> Read text replies aloud</label>
-            <button type="button" id="replay" disabled>Play last reply</button>
-          </div>
-          <p class="hint" id="voice-status" role="status"></p>
-        </form>
-      </section>
-      <details class="panel soundboard" id="soundboard">
-        <summary>Soundboard</summary>
-        <div class="sound-tools"><button type="button" id="stop">Stop audio</button></div>
-        <p class="hint sound-note">Original parody lines in a generic browser voice, plus sound effects.</p>
-        <div id="sounds"></div>
-        <audio id="effect-player" controls hidden aria-label="Soundboard audio"></audio>
-        <p class="hint sound-note" id="sound-status" role="status"></p>
-        <section class="sound-note sound-group" aria-labelledby="external-clips">
-          <h3 id="external-clips">Hear Nicolas Cage</h3>
-          <p class="hint">Classic Cage moments. Open a title, then tap play.</p>
-          <p class="hint"><a href="https://www.youtube.com/watch?v=-1GadTfGFvU">Watch Not the Bees on YouTube</a></p>
-          <details name="cage-clips">
-            <summary>Alphabetical Order</summary>
-            <iframe title="Alphabetical Order — classic Cage clip" data-clip="fOONIlhXFh4" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            <p class="hint"><a href="https://www.youtube.com/watch?v=fOONIlhXFh4">Open full source on YouTube</a></p>
-          </details>
-          <p class="hint"><a href="https://www.101soundboards.com/boards/85513-nicolas-cage-soundboard/">Open the fan soundboard on 101 Soundboards</a></p>
-          <p class="hint"><a href="https://www.myinstants.com/en/search/?name=Nicolas+cage">Browse Cage sound buttons on Myinstants</a></p>
-        </section>
-      </details>
-    </div>
-    <footer>Unofficial Nicolas Cage parody. Browser dictation may use your browser provider's speech service.</footer>
-  </main>
-  <script type="module">
-    import { videoClips, videoEmbedUrl } from "./clips.mjs?v=8";
+      </div>
 
-    for (const clip of document.querySelectorAll('details[name="cage-clips"]')) {
-      const player = clip.querySelector("iframe");
-      clip.addEventListener("toggle", () => {
-        if (clip.open) {
-          document.getElementById("stop").click();
-          player.src = videoEmbedUrl(videoClips.find(video => video.id === player.dataset.clip));
-        } else {
-          player.removeAttribute("src");
-        }
-      });
-    }
-  </script>
+      <div id="messages" class="messages" role="log" aria-label="Conversation" tabindex="0">
+        <p class="bubble oracle"><strong>CagePT</strong>Ask a question or request a clip.</p>
+      </div>
+
+      <div class="suggestions" id="starters" aria-label="Try a prompt">
+        <button type="button" data-prompt="What should I eat for dinner?">Dinner ideas</button>
+        <button type="button" data-prompt="Show me the bunny in the box">What’s in the box?</button>
+        <button type="button" data-prompt="Let me hear Not the Bees">Not the bees</button>
+      </div>
+      <div class="suggestions" id="follow-ups" aria-label="Continue the conversation" hidden></div>
+
+      <form id="composer">
+        <label for="prompt" class="visually-hidden">Your message</label>
+        <div class="compose-row">
+          <input id="prompt" maxlength="500" placeholder="Message CagePT" required>
+          <button class="send" type="submit">Send</button>
+        </div>
+        <div class="voice-controls">
+          <button type="button" id="mic" aria-pressed="false" title="Dictation may use your browser’s speech service">Dictate</button>
+          <label><input type="checkbox" id="speak"> Read replies aloud</label>
+          <button type="button" id="replay" hidden disabled>Replay reply</button>
+        </div>
+        <p class="hint" id="voice-status" role="status"></p>
+      </form>
+    </section>
+    <footer>Unofficial Nicolas Cage parody</footer>
+  </main>
 </body>
 </html>
