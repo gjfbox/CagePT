@@ -9,7 +9,7 @@ test("selects an audio clip from prompt topics and favors stronger matches", () 
 });
 
 test("matches a video phrase and uses a labeled fallback for unrelated prompts", () => {
-  assert.equal(matchClip("Should I give up?", videoClips).clip.label, "You Can’t Quit");
+  assert.equal(matchClip("Should I give up?", videoClips).clip.label, "Snap Out of It");
   assert.equal(matchClip("This is about traffic", videoClips).score, 0);
   assert.equal(matchClip("This is about traffic", audioClips).clip.label, "Cage Driving");
   assert.equal(matchClip("This", audioClips).score, 0);
@@ -28,10 +28,17 @@ test("video catalog has 50 distinct excerpts under 15 seconds from ten uploads",
 });
 
 test("repeated prompts rotate without replacing a relevant match with a wild card", () => {
-  const first = matchClip("Should I quit?", videoClips, 0);
-  const second = matchClip("Should I quit?", videoClips, 1);
+  const first = matchClip("Help, bees!", videoClips, 0);
+  const second = matchClip("Help, bees!", videoClips, 1);
   assert.equal(first.clip.id, second.clip.id);
   assert.notEqual(first.clip.start, second.clip.start);
   assert.equal(first.score, second.score);
   assert.notEqual(matchClip("unmatched", videoClips, 0).clip.id, matchClip("unmatched", videoClips, 1).clip.id);
+});
+
+test("classic Cage prompts select the expected absurd moment", () => {
+  assert.equal(matchClip("I need to sort this alphabet", videoClips).clip.label, "Alphabetical Order");
+  assert.equal(matchClip("What’s in the box?", videoClips).clip.label, "Put the Bunny Back in the Box");
+  assert.equal(matchClip("How did the toast get burned?", videoClips).clip.label, "How’d It Get Burned?");
+  assert.equal(matchClip("Should I eat a peach for dinner?", videoClips).clip.label, "I Can Eat a Peach for Hours");
 });

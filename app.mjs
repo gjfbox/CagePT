@@ -1,7 +1,7 @@
 import { composeReply, models } from "./replies.mjs?v=2";
 import { soundboard } from "./sounds.mjs?v=2";
 import { makeEffect } from "./effects.mjs?v=2";
-import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=4";
+import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=5";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
@@ -112,13 +112,13 @@ function appendClip(input, format) {
   const { clip, score } = matchClip(input, video ? videoClips : audioClips, video ? videoTurn++ : 0);
   const label = video ? "Video" : "Audio";
   const title = (score ? "" : "Wild card · ") + clip.label;
-  const caption = video ? title + " · " + (clip.end - clip.start) + " sec · " + clip.publisher : title;
+  const caption = video ? title + " · " + (clip.end - clip.start) + " sec · " + clip.source : title;
   const bubble = appendMessage("CagePT · " + label, caption, "oracle");
   bubble.classList.add("media");
 
   const frame = document.createElement("iframe");
   frame.className = "clip-frame " + format;
-  frame.title = clip.label + (video ? " — " + clip.publisher : " — Myinstants");
+  frame.title = clip.label + (video ? " — " + clip.source : " — Myinstants");
   frame.loading = "lazy";
   frame.referrerPolicy = "strict-origin-when-cross-origin";
   if (video) {
