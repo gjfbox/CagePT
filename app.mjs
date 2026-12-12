@@ -1,6 +1,6 @@
 import { composeReply, models } from "./replies.mjs?v=4";
-import { planReply, clipRiff } from "./director.mjs?v=2";
-import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=8";
+import { planReply, clipRiff } from "./director.mjs?v=3";
+import { createAudioPicker, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=9";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
@@ -14,6 +14,7 @@ const synthesis = window.speechSynthesis;
 const replay = byId("replay");
 const canNarrate = Boolean(synthesis && window.SpeechSynthesisUtterance);
 let turn = 0;
+const pickAudio = createAudioPicker();
 let videoTurn = 0;
 let lastReply = "";
 let previousRequest;
@@ -27,6 +28,15 @@ let muted = false;
 
 // Media stays on Myinstants. Its download filenames can differ from the button IDs.
 const sounds = new Map([
+  ["nicolas-cage-pissed-blood", "pissed-blood-nicolas-cage-best-line-hd.mp3"],
+  ["nicholas-cage-fuuuuuuuuck-2866", "nicolas-cage-fuuuuuuuu.mp3"],
+  ["im-a-vampire-nic-cage-64400", "im-a-vampire-nic-cage.mp3"],
+  ["nic-cage-tweet-82120", "niccage-tweet.mp3"],
+  ["it-could-happen-divorce-42431", "it-could-happen-divorce.mp3"],
+  ["nic-cage-drunk-35836", "nic-cage-drunk.mp3"],
+  ["nic-cage-eat-a-peach-61951", "nic-cage-eat-a-peach_2i0j4CH.mp3"],
+  ["nicolas-cage-longlegs-3202", "nicolas-cage-longlegs.mp3"],
+  ["thats-all-you-have-to-do-nick-cage-27551", "nicolas-cage-thats-all-you-had-to-do.mp3"],
   ["nicolas-cage-a-nice-guy-39390", "nicolas-cage-a-nice-guy.mp3"],
   ["nicolas-cage-ordering-a-pizza", "nicolas-cage-ordering-a-pizza.mp3"],
   ["nicolas-cage-you-want-this-cake-63081", "untitled_GUVMq2f.mp3"],
@@ -89,9 +99,9 @@ function appendMessage(label, text, kind) {
   return bubble;
 }
 
-function appendClip(input, format) {
+function appendClip(input, format, another) {
   const video = format === "video";
-  const { clip, score } = matchClip(input, video ? videoClips : audioClips, video ? videoTurn++ : 0);
+  const { clip, score } = video ? matchClip(input, videoClips, videoTurn++) : pickAudio(input, another);
   const label = video ? "Video" : "Audio";
   const title = (score ? "" : "Wild card · ") + clip.label;
   const caption = video ? title + " · " + (clip.end - clip.start) + " sec · " + clip.source : title;
@@ -174,7 +184,7 @@ syncMode();
 function renderFollowUps(request) {
   const followUps = byId("follow-ups");
   const options = [
-    ...(request.format === "audio" ? [] : [["Another take", request.format]]),
+    ["Another take", request.format],
     ...[["Audio", "audio"], ["Video", "video"], ["Text", "text"]]
       .filter(([, format]) => format !== request.format),
   ];
@@ -202,7 +212,7 @@ function respond(input, preference, display = input) {
     appendMessage("CagePT · " + models[model.value].label, lastReply, "oracle");
     if (speak.checked) narrate(lastReply, voiceStatus);
   } else {
-    appendClip(request.topic, request.format);
+    appendClip(request.topic, request.format, /^(another( take| one| clip)?|one more|again)[.!?]*$/i.test(display));
   }
   byId("starters").hidden = true;
   renderFollowUps(request);
