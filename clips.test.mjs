@@ -29,6 +29,7 @@ test("video catalog has 50 distinct excerpts under 15 seconds from ten uploads",
 
 test("repeated prompts rotate without replacing a relevant match with a wild card", () => {
   const first = matchClip("Help, bees!", videoClips, 0);
+  assert.equal(first.clip.relatedLabel, "Watch Not the Bees on YouTube");
   const second = matchClip("Help, bees!", videoClips, 1);
   assert.equal(first.clip.id, second.clip.id);
   assert.notEqual(first.clip.start, second.clip.start);

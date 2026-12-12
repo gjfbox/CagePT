@@ -1,7 +1,7 @@
 import { composeReply, models } from "./replies.mjs?v=2";
 import { soundboard } from "./sounds.mjs?v=2";
 import { makeEffect } from "./effects.mjs?v=2";
-import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=7";
+import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=8";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
@@ -138,7 +138,7 @@ function appendClip(input, format) {
   if (clip.related) {
     const related = document.createElement("a");
     related.href = clip.related;
-    related.textContent = "Watch the peach line on YouTube";
+    related.textContent = clip.relatedLabel;
     bubble.append(document.createElement("br"), related);
   }
 }

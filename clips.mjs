@@ -9,9 +9,9 @@ export const audioClips = [
 
 const videoSources = [
   {
-    label: "Not the Bees", id: "KoUuvHCN2X4", source: "The Wicker Man (2006)",
-    tags: ["bee","bees","bug","bugs","eyes","panic","scared","scream","screaming","freakout","help"],
-    windows: [[0,9],[3,12],[6,15],[9,18],[12,21]],
+    label: "A Vision From Hell", id: "CQ67ZyZtKjU", source: "Raising Arizona (1987)",
+    tags: ["dream","nightmare","sleep","biker","vision","weird","weirdest","disaster"],
+    windows: [[4,13],[14,23],[24,33],[34,43],[44,53]],
   },
   {
     label: "Alphabetical Order", id: "fOONIlhXFh4", source: "Vampire’s Kiss (1988)",
@@ -26,12 +26,15 @@ const videoSources = [
   {
     label: "What a Predicament", id: "G5GJHYXrjhY", source: "Face/Off (1997)",
     related: "https://www.youtube.com/watch?v=C3S0QZeDGdE",
+    relatedLabel: "Watch the peach line on YouTube",
     tags: ["peach","peaches","fruit","eat","snack","dinner","lunch","food","hungry","hours","face off"],
     windows: [[0,9],[8,17],[16,25],[24,33],[32,41]],
   },
   {
     label: "How’d It Get Burned?", id: "vzrDpj6M1ig", source: "The Wicker Man (2006)",
-    tags: ["burn","burned","burnt","burning","toast","fire","questions","explain","freakout"],
+    tags: ["burn","burned","burnt","burning","toast","fire","questions","explain","freakout","bee","bees","bug","bugs","panic"],
+    related: "https://www.youtube.com/watch?v=-1GadTfGFvU",
+    relatedLabel: "Watch Not the Bees on YouTube",
     windows: [[0,8],[2,10],[4,12],[6,14],[8,16]],
   },
   {
