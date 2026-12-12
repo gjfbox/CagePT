@@ -9,7 +9,7 @@ export const audioClips = [
 
 const videoSources = [
   {
-    label: "Not the Bees", id: "-1GadTfGFvU", source: "The Wicker Man (2006)",
+    label: "Not the Bees", id: "KoUuvHCN2X4", source: "The Wicker Man (2006)",
     tags: ["bee","bees","bug","bugs","eyes","panic","scared","scream","screaming","freakout","help"],
     windows: [[0,9],[3,12],[6,15],[9,18],[12,21]],
   },
@@ -24,9 +24,10 @@ const videoSources = [
     windows: [[0,9],[8,17],[16,25],[24,33],[32,41]],
   },
   {
-    label: "I Can Eat a Peach for Hours", id: "fSpUCqe22qk", source: "Face/Off (1997)",
+    label: "What a Predicament", id: "G5GJHYXrjhY", source: "Face/Off (1997)",
+    related: "https://www.youtube.com/watch?v=C3S0QZeDGdE",
     tags: ["peach","peaches","fruit","eat","snack","dinner","lunch","food","hungry","hours","face off"],
-    windows: [[0,8],[1,9],[2,10],[3,11],[4,12]],
+    windows: [[0,9],[8,17],[16,25],[24,33],[32,41]],
   },
   {
     label: "How’d It Get Burned?", id: "vzrDpj6M1ig", source: "The Wicker Man (2006)",

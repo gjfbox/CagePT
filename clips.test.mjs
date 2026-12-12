@@ -40,5 +40,5 @@ test("classic Cage prompts select the expected absurd moment", () => {
   assert.equal(matchClip("I need to sort this alphabet", videoClips).clip.label, "Alphabetical Order");
   assert.equal(matchClip("What’s in the box?", videoClips).clip.label, "Put the Bunny Back in the Box");
   assert.equal(matchClip("How did the toast get burned?", videoClips).clip.label, "How’d It Get Burned?");
-  assert.equal(matchClip("Should I eat a peach for dinner?", videoClips).clip.label, "I Can Eat a Peach for Hours");
+  assert.equal(matchClip("Should I eat a peach for dinner?", videoClips).clip.label, "What a Predicament");
 });

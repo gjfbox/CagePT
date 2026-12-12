@@ -1,7 +1,7 @@
 import { composeReply, models } from "./replies.mjs?v=2";
 import { soundboard } from "./sounds.mjs?v=2";
 import { makeEffect } from "./effects.mjs?v=2";
-import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=6";
+import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=7";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
@@ -135,6 +135,12 @@ function appendClip(input, format) {
     : "https://www.myinstants.com/en/instant/" + clip.id + "/";
   source.textContent = video ? "Open full source on YouTube" : "Open on Myinstants";
   bubble.append(frame, source);
+  if (clip.related) {
+    const related = document.createElement("a");
+    related.href = clip.related;
+    related.textContent = "Watch the peach line on YouTube";
+    bubble.append(document.createElement("br"), related);
+  }
 }
 
 function syncMode() {
