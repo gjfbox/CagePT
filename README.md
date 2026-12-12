@@ -1,1 +1,49 @@
 # CagePT
+
+**Artificial Intelligence. Actual Cardboard.**
+
+CagePT is an unofficial Nicolas Cage parody with a scripted chat and a soundboard. It runs in the browser with no backend, API key, installation, or runtime dependencies. Chat history lasts for the current page session.
+
+## Run locally
+
+From the repository root, run:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open [localhost:8000](http://localhost:8000). Type a message or select a suggestion and send it. Standard, Unhinged, Deep Reasoning and Enterprise give each reply a different style.
+
+Dictation is optional and requires microphone permission, a compatible browser, and HTTPS or localhost. Your browser may send speech to its provider for recognition. Review dictated text before sending it. Read replies aloud and the spoken soundboard buttons use generic browser text-to-speech. Available voices depend on your browser and device. The synth effects use Web Audio.
+
+## Add licensed soundboard audio
+
+The built-in soundboard ships with original lines and synthesized effects. For a recording you own or have permission to redistribute, put it in an `audio/` folder and add an entry to a category in `sounds.mjs`:
+
+```js
+{
+  label: "Studio applause",
+  src: "./audio/studio-applause.mp3",
+  credit: "Original recording by Your Name · Used with permission",
+}
+```
+
+Include required attribution and retain the source and license terms. Keep media paths relative so they work under the GitHub Pages project URL. This project uses generic narration and does not reproduce Nicolas Cage's voice.
+
+## Deploy with GitHub Pages
+
+1. Merge the implementation into `main`.
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Select **main** and **/(root)**, then save.
+5. Use the site URL shown in Settings once deployment completes. The default project URL is [gjfbox.github.io/CagePT/](https://gjfbox.github.io/CagePT/).
+
+GitHub Free supports Pages from public repositories. Private repositories require an eligible plan (GitHub Pro for a personal repository on GitHub.com). A Pages site from a personal private repository is publicly accessible when published. GitHub's restricted Pages access is an Enterprise Cloud organization feature. Check [Pages eligibility](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) and [site visibility](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site) before enabling it.
+
+## Verify
+
+```sh
+node --test
+```
+
+Serve the site and try a prompt in each model, keyboard navigation, the soundboard and audio stop, and browser voice controls. Check a narrow viewport and microphone-denied behavior.

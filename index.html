@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151310">
+  <title>CagePT — Actual Cardboard</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top"><div class="frame masthead">
+    <a class="brand" href="./">Cage<span>PT</span></a>
+    <span class="edition">THE PARODY EDITION</span>
+  </div></header>
+  <main class="frame">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">ARTIFICIAL INTELLIGENCE. ACTUAL CARDBOARD.</p>
+      <h1 id="title">Ask boldly.<br><em>Get drama.</em></h1>
+      <p class="intro">A cardboard oracle for life's smallest emergencies.</p>
+    </section>
+    <div class="layout">
+      <section class="panel chat" aria-labelledby="chat-title">
+        <div class="panel-head">
+          <h2 id="chat-title">Cage Chat</h2>
+          <label class="model">Model <select id="model">
+            <option value="standard">Standard</option>
+            <option value="unhinged">Unhinged</option>
+            <option value="reasoning">Deep Reasoning</option>
+            <option value="enterprise">Enterprise</option>
+          </select></label>
+        </div>
+        <div id="messages" class="messages" role="log" aria-label="Conversation" tabindex="0">
+          <p class="bubble oracle"><strong>CagePT</strong>Give me a minor problem. I'll give it a third act.</p>
+        </div>
+        <div class="suggestions" aria-label="Try a prompt">
+          <button type="button">What should I eat?</button>
+          <button type="button">Help me pick a gift</button>
+          <button type="button">Tell me a joke</button>
+        </div>
+        <form id="composer">
+          <label for="prompt">Your message</label>
+          <div class="compose-row">
+            <input id="prompt" maxlength="500" placeholder="Ask the cardboard oracle…" required>
+            <button class="gold" type="submit">Send</button>
+          </div>
+          <div class="voice-controls">
+            <button type="button" id="mic" aria-pressed="false">Dictate</button>
+            <label><input type="checkbox" id="speak"> Read replies aloud</label>
+          </div>
+          <p class="hint" id="voice-status" role="status"></p>
+        </form>
+      </section>
+      <aside class="panel soundboard" aria-labelledby="sounds-title">
+        <div class="panel-head"><h2 id="sounds-title">Soundboard</h2><button type="button" id="stop">Stop audio</button></div>
+        <p class="hint sound-note">Original lines in a generic browser voice, plus synthesized effects.</p>
+        <div id="sounds"></div>
+        <p class="hint sound-note" id="sound-status" role="status"></p>
+      </aside>
+    </div>
+    <footer>Unofficial Nicolas Cage parody. Scripted replies. Browser dictation may use your browser provider's speech service.</footer>
+  </main>
+</body>
+</html>
