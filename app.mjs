@@ -18,6 +18,43 @@ let videoTurn = 0;
 let lastReply = "";
 let previousRequest;
 
+const mute = document.createElement("button");
+mute.type = "button";
+mute.textContent = "Mute clips";
+mute.setAttribute("aria-pressed", "false");
+document.querySelector(".chat-settings").append(mute);
+let muted = false;
+
+// Media stays on Myinstants. Its download filenames can differ from the button IDs.
+const sounds = new Map([
+  ["nicolas-cage-a-nice-guy-39390", "nicolas-cage-a-nice-guy.mp3"],
+  ["nicolas-cage-ordering-a-pizza", "nicolas-cage-ordering-a-pizza.mp3"],
+  ["nicolas-cage-you-want-this-cake-63081", "untitled_GUVMq2f.mp3"],
+  ["nicolas-cage-open-it-28626", "nicolas-cage-open-it.mp3"],
+  ["not-the-bees", "not-the-bees.mp3"],
+  ["nicolas-cage-driving-86457", "nicolas-cage-driving.mp3"],
+]);
+
+function stopClips(except) {
+  for (const audio of messages.querySelectorAll("audio")) {
+    if (audio === except) continue;
+    audio.pause();
+    audio.currentTime = 0;
+  }
+  // Removing a cross-origin player also cancels pending autoplay.
+  for (const frame of messages.querySelectorAll("iframe.clip-frame")) {
+    frame.replaceWith(frame.replayButton);
+  }
+}
+
+mute.addEventListener("click", () => {
+  muted = !muted;
+  mute.setAttribute("aria-pressed", String(muted));
+  mute.textContent = muted ? "Unmute clips" : "Mute clips";
+  if (muted) stopClips();
+  for (const audio of messages.querySelectorAll("audio")) audio.muted = muted;
+});
+
 function stopAudio() {
   synthesis?.cancel();
 }
@@ -68,25 +105,54 @@ function appendClip(input, format) {
     bubble.append(line);
   }
 
-  const frame = document.createElement("iframe");
-  frame.className = "clip-frame " + format;
-  frame.title = clip.label + (video ? " — " + clip.source : " — Myinstants");
-  frame.loading = "lazy";
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  if (video) {
-    frame.allow = "encrypted-media; picture-in-picture";
-    frame.allowFullscreen = true;
-    frame.src = videoEmbedUrl(clip);
-  } else {
-    frame.src = "https://www.myinstants.com/instant/" + clip.id + "/embed/";
-  }
+  const play = document.createElement("button");
+  play.type = "button";
+  play.textContent = video ? "Play video with sound" : "Enable sound button";
+  play.addEventListener("click", () => {
+    stopClips();
+    if (muted) mute.click();
+    const frame = document.createElement("iframe");
+    frame.replayButton = play;
+    frame.className = "clip-frame " + format;
+    frame.title = clip.label + (video ? " — " + clip.source : " — Myinstants");
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    if (video) {
+      frame.allow = "autoplay; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      const url = new URL(videoEmbedUrl(clip));
+      url.searchParams.set("autoplay", "1");
+      frame.src = url.href;
+    } else {
+      frame.src = "https://www.myinstants.com/instant/" + clip.id + "/embed/";
+    }
+    play.replaceWith(frame);
+  });
 
   const source = document.createElement("a");
   source.href = video
     ? "https://www.youtube.com/watch?v=" + clip.id + "&t=" + clip.start + "s"
     : "https://www.myinstants.com/en/instant/" + clip.id + "/";
   source.textContent = video ? "Open full source on YouTube" : "Open on Myinstants";
-  bubble.append(frame, source);
+  bubble.append(play, document.createElement("br"), source);
+  if (!video && sounds.has(clip.id)) {
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.className = "clip-frame";
+    audio.style.width = "100%";
+    audio.setAttribute("aria-label", clip.label);
+    audio.muted = muted;
+    audio.addEventListener("error", () => audio.replaceWith(play), { once: true });
+    audio.addEventListener("play", () => {
+      if (audio.paused) return;
+      stopClips(audio);
+    });
+    audio.src = "https://www.myinstants.com/media/sounds/" + sounds.get(clip.id);
+    play.replaceWith(audio);
+    // Keep play() in the Send gesture. Native controls remain if autoplay is denied.
+    if (!muted) audio.play().catch(() => {});
+  } else if (!muted) {
+    play.click();
+  }
   if (clip.related) {
     const related = document.createElement("a");
     related.href = clip.related;
@@ -124,6 +190,7 @@ function renderFollowUps(request) {
 
 function respond(input, preference, display = input) {
   const request = planReply(input, preference, previousRequest);
+  stopClips();
   previousRequest = request;
   voiceStatus.textContent = "";
   appendMessage("You", display, "user");
