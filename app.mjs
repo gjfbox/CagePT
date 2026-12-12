@@ -1,6 +1,6 @@
-import { composeReply, models } from "./replies.mjs";
-import { soundboard } from "./sounds.mjs";
-import { makeEffect } from "./effects.mjs";
+import { composeReply, models } from "./replies.mjs?v=2";
+import { soundboard } from "./sounds.mjs?v=2";
+import { makeEffect } from "./effects.mjs?v=2";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
