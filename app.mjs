@@ -1,7 +1,7 @@
 import { composeReply, models } from "./replies.mjs?v=2";
 import { soundboard } from "./sounds.mjs?v=2";
 import { makeEffect } from "./effects.mjs?v=2";
-import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=5";
+import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=6";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#151310">
   <title>CagePT — Actual Cardboard</title>
   <link rel="stylesheet" href="./style.css?v=3">
-  <script type="module" src="./app.mjs?v=5"></script>
+  <script type="module" src="./app.mjs?v=6"></script>
   <style>
     #external-clips ~ details { margin-block: .5rem; border: 1px solid var(--line); border-radius: .55rem; }
     #external-clips ~ details summary { cursor: pointer; padding: .75rem; min-height: 44px; }
@@ -74,8 +74,8 @@
           <p class="hint">Classic Cage moments. Open a title, then tap play.</p>
           <details name="cage-clips">
             <summary>Not the Bees</summary>
-            <iframe title="Not the Bees — classic Cage clip" data-clip="EVCrmXW6-Pk" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            <p class="hint"><a href="https://www.youtube.com/watch?v=EVCrmXW6-Pk">Open full source on YouTube</a></p>
+            <iframe title="Not the Bees — classic Cage clip" data-clip="-1GadTfGFvU" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <p class="hint"><a href="https://www.youtube.com/watch?v=-1GadTfGFvU">Open full source on YouTube</a></p>
           </details>
           <details name="cage-clips">
             <summary>Alphabetical Order</summary>
@@ -90,7 +90,7 @@
     <footer>Unofficial Nicolas Cage parody. Scripted replies. Browser dictation may use your browser provider's speech service.</footer>
   </main>
   <script type="module">
-    import { videoClips, videoEmbedUrl } from "./clips.mjs?v=5";
+    import { videoClips, videoEmbedUrl } from "./clips.mjs?v=6";
 
     for (const clip of document.querySelectorAll('details[name="cage-clips"]')) {
       const player = clip.querySelector("iframe");
