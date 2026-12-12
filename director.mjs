@@ -1,4 +1,4 @@
-import { audioClips, matchClip, videoClips } from "./clips.mjs?v=9";
+import { audioClips, matchClip, videoClips } from "./clips.mjs?v=10";
 
 const videoRequest = /\b(?:video|movie clip|show me|watch|on screen)\b/i;
 const audioRequest = /\b(?:audio|sound bite|soundboard|let me hear|play me)\b/i;
