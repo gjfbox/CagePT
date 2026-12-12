@@ -3,11 +3,11 @@ import test from "node:test";
 import { composeReply, models } from "./replies.mjs";
 
 test("replies match food, gifts, jokes and greetings", () => {
-  assert.match(composeReply("What should I EAT?", "standard"), /toast/);
+  assert.match(composeReply("What should I EAT?", "standard"), /grilled cheese/);
   assert.match(composeReply("Pick a gift", "standard"), /flashlight/);
-  assert.match(composeReply("Tell me a joke", "standard"), /cardboard box/);
-  assert.match(composeReply("Hello", "standard"), /entrance/);
-  assert.match(composeReply("Help me organize", "standard"), /sticky note/);
+  assert.match(composeReply("Tell me a joke", "standard"), /theremin/);
+  assert.match(composeReply("Hello", "standard"), /enemy/);
+  assert.match(composeReply("Help me organize", "standard"), /next move/);
 });
 
 test("each model adds its own style and invalid models fall back", () => {

@@ -14,7 +14,7 @@ python3 -m http.server 8000
 
 Open [localhost:8000](http://localhost:8000). Type a message or select a suggestion and send it. Standard, Unhinged, Deep Reasoning and Enterprise give each reply a different style.
 
-Dictation is optional and requires microphone permission, a compatible browser, and HTTPS or localhost. Your browser may send speech to its provider for recognition. Review dictated text before sending it. Read replies aloud and the spoken soundboard buttons use generic browser text-to-speech. Available voices depend on your browser and device. The synth effects use Web Audio.
+Dictation is optional and requires microphone permission, a compatible browser, and HTTPS or localhost. Your browser may send speech to its provider for recognition. Review dictated text before sending it. Read replies aloud and the spoken soundboard buttons use generic browser text-to-speech. Available voices depend on your browser and device. The effects play as short WAV files through the browser’s native audio controls. On phones, tap an effect to start it. For spoken replies, use Play last reply if automatic narration does not start. Try opening the site in Safari or Chrome if your in-app browser does not offer narration.
 
 ## Add licensed soundboard audio
 
@@ -28,7 +28,7 @@ The built-in soundboard ships with original lines and synthesized effects. For a
 }
 ```
 
-Include required attribution and retain the source and license terms. Keep media paths relative so they work under the GitHub Pages project URL. This project uses generic narration and does not reproduce Nicolas Cage's voice.
+Include required attribution and retain the source and license terms. Keep media paths relative so they work under the GitHub Pages project URL. The included narration uses generic browser voices. Authentic Nicolas Cage recordings require explicit clearance for public use. Fixed soundboard clips can use cleared recordings. A voice for arbitrary replies requires a separately authorized voice service and an integration that keeps its credentials off the static site.
 
 ## Deploy with GitHub Pages
 

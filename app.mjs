@@ -1,5 +1,6 @@
 import { composeReply, models } from "./replies.mjs";
 import { soundboard } from "./sounds.mjs";
+import { makeEffect } from "./effects.mjs";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
@@ -10,10 +11,12 @@ const speak = byId("speak");
 const voiceStatus = byId("voice-status");
 const soundStatus = byId("sound-status");
 const synthesis = window.speechSynthesis;
-const AudioEngine = window.AudioContext ?? window.webkitAudioContext;
+const player = byId("effect-player");
+const replay = byId("replay");
+const canNarrate = Boolean(synthesis && window.SpeechSynthesisUtterance);
 let turn = 0;
 let stopPlayback = () => {};
-let audioContext;
+let lastReply = "";
 
 function stopAudio() {
   stopPlayback();
@@ -23,70 +26,42 @@ function stopAudio() {
 
 function narrate(text, status) {
   stopAudio();
-  if (!synthesis || !window.SpeechSynthesisUtterance) {
+  if (!canNarrate) {
     status.textContent = "Browser narration is unavailable.";
     return;
   }
+  status.textContent = "";
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "en-US";
   utterance.onerror = event => {
     if (event.error !== "canceled" && event.error !== "interrupted") {
-      status.textContent = "Browser narration could not play.";
+      status.textContent = "Browser narration could not play. Try your phone’s main browser.";
     }
   };
   stopPlayback = () => synthesis.cancel();
+  synthesis.resume();
   synthesis.speak(utterance);
 }
 
-async function playEffect(notes) {
-  if (!AudioEngine) throw new Error("Web Audio unavailable");
-  audioContext ??= new AudioEngine();
-  const voices = [];
+async function playClip(clip, source) {
+  if (!source) {
+    narrate(clip.text, soundStatus);
+    return;
+  }
+
+  stopAudio();
   let stopped = false;
   stopPlayback = () => {
     stopped = true;
-    voices.forEach(voice => voice.stop());
+    player.pause();
+    player.hidden = true;
   };
-  await audioContext.resume();
-  if (stopped) return;
-  const start = audioContext.currentTime;
-  notes.forEach((pitch, index) => {
-    const at = start + index * .13;
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    oscillator.frequency.value = pitch;
-    gain.gain.setValueAtTime(.15, at);
-    gain.gain.exponentialRampToValueAtTime(.001, at + .22);
-    oscillator.connect(gain).connect(audioContext.destination);
-    oscillator.onended = () => {
-      oscillator.disconnect();
-      gain.disconnect();
-    };
-    oscillator.start(at);
-    oscillator.stop(at + .22);
-    voices.push(oscillator);
-  });
-}
-
-async function playClip(clip) {
-  stopAudio();
+  player.hidden = false;
+  player.src = source;
   try {
-    if (clip.src) {
-      const audio = new Audio(clip.src);
-      let stopped = false;
-      stopPlayback = () => { stopped = true; audio.pause(); };
-      try {
-        await audio.play();
-      } catch (error) {
-        if (!stopped) throw error;
-      }
-    } else if (clip.notes) {
-      await playEffect(clip.notes);
-    } else {
-      narrate(clip.text, soundStatus);
-    }
+    await player.play();
   } catch {
-    soundStatus.textContent = "This sound could not play. Try another.";
+    if (!stopped) soundStatus.textContent = "Tap play on the audio controls to retry.";
   }
 }
 
@@ -100,7 +75,12 @@ for (const { category, clips } of soundboard) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = clip.label;
-    button.addEventListener("click", () => playClip(clip));
+    const source = clip.src || (clip.notes && URL.createObjectURL(makeEffect(clip.notes)));
+    if (!source && !canNarrate) {
+      button.disabled = true;
+      button.title = "Browser narration is unavailable";
+    }
+    button.addEventListener("click", () => playClip(clip, source));
     group.append(button);
     if (clip.credit) {
       const credit = document.createElement("p");
@@ -112,6 +92,7 @@ for (const { category, clips } of soundboard) {
   byId("sounds").append(group);
 }
 byId("stop").addEventListener("click", stopAudio);
+replay.addEventListener("click", () => narrate(lastReply, voiceStatus));
 
 function appendMessage(label, text, kind) {
   const bubble = document.createElement("p");
@@ -132,6 +113,8 @@ byId("composer").addEventListener("submit", event => {
   voiceStatus.textContent = "";
   appendMessage("You", input, "user");
   const reply = composeReply(input, model.value, turn++);
+  lastReply = reply;
+  replay.disabled = !canNarrate;
   appendMessage(`CagePT · ${models[model.value].label}`, reply, "oracle");
   prompt.value = "";
   messages.scrollTop = messages.scrollHeight;
@@ -147,7 +130,7 @@ for (const button of document.querySelectorAll(".suggestions button")) {
 }
 
 const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition;
-if (!synthesis || !window.SpeechSynthesisUtterance) speak.disabled = true;
+speak.disabled = !canNarrate;
 speak.addEventListener("change", () => { if (!speak.checked && synthesis.speaking) stopAudio(); });
 if (!Recognition || !window.isSecureContext) {
   mic.disabled = true;

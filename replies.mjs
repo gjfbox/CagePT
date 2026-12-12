@@ -1,32 +1,32 @@
 export const models = Object.freeze({
-  standard: { label: "Standard", ending: "Proceed with modest ceremony." },
-  unhinged: { label: "Unhinged", ending: "NOW GIVE THE RECEIPT A CAPE." },
-  reasoning: { label: "Deep Reasoning", ending: "My reasoning: fewer moving parts means fewer opportunities for a surprise accordion." },
-  enterprise: { label: "Enterprise", ending: "Please log this under Phase One: Achievable Theatrics." },
+  standard: { label: "Standard", ending: "I am being very calm about this. The room is free to disagree." },
+  unhinged: { label: "Unhinged", ending: "I SAID WE HAD A PLAN. I NEVER SAID IT WOULD SURVIVE CONTACT WITH THE PLAN." },
+  reasoning: { label: "Deep Reasoning", ending: "Here is my analysis. One choice. Two consequences. Three minutes staring at a wall in a leather jacket." },
+  enterprise: { label: "Enterprise", ending: "Put me down as cautiously feral. Finance can have that in writing." },
 });
 
 const scenes = [
   [/\b(food|eat|dinner|lunch|snack|cook)\b/i, [
-    "Make toast. Add something crunchy. Cut it diagonally so it knows there's a dress code.",
-    "Check the fridge for one vegetable and one sauce. Introduce them like rival detectives.",
+    "Make a grilled cheese. Low heat. Patience. Then cut it open like you just found a clue inside the mayor.",
+    "Open the refrigerator. Look the leftover rice in the eye. Tell it tonight it becomes fried rice or it dies as evidence.",
   ]],
   [/\b(gift|present|elephant)\b/i, [
-    "Put a tiny flashlight inside a very large box. The gift is illumination. The packaging is suspense.",
-    "Give them a mug with a handwritten certificate declaring it Head of Beverages.",
+    "Buy a tiny flashlight. Put it in a huge box. When they ask why, lean in and whisper, “For the second basement.”",
+    "Get a thrift-store portrait of an anonymous man. Tape a note to the back that says, “He remembers.” Under twenty bucks. Overwhelming presence.",
   ]],
   [/\b(joke|funny|laugh)\b/i, [
-    "Why did the cardboard box get promoted? It kept folding under pressure, but in a useful way.",
-    "I once bought an invisible trophy. Still waiting to see what I won.",
+    "I bought a theremin to play at funerals. Turns out the instrument was fine. It was my availability that people found alarming.",
+    "My dentist said I grind my teeth. I said, “Doctor. Those teeth are rehearsing.”",
   ]],
   [/\b(hi|hello|hey)\b/i, [
-    "Hello. I was just rehearsing an entrance for the office supply closet.",
-    "Welcome. I saved you the good chair. It squeaks with conviction.",
+    "Hello. I was alone in this room for three minutes and somehow made an enemy.",
+    "Come in. Sit down. Ignore the second chair. It knows what it did.",
   ]],
 ];
 const fallback = [
-  "Write the smallest next step on a sticky note. Give the sticky note top billing.",
-  "Set a five-minute timer. Make one concrete choice before the kitchen starts demanding royalties.",
-  "Ask what would make tomorrow slightly easier. Then give that one thing a wildly unnecessary ribbon.",
+  "Give me the next move in five words. Write it down. Circle it once. If you circle it twice, we have a cult.",
+  "Set a five-minute timer and do the easiest part. We can turn off the lights and pace the kitchen after.",
+  "Pick one thing you can do before the kettle boils. Put your whole soul into it. If it's an email, just put your name.",
 ];
 
 export function composeReply(prompt, model, turn = 0) {

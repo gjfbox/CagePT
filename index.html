@@ -16,8 +16,8 @@
   <main class="frame">
     <section class="hero" aria-labelledby="title">
       <p class="eyebrow">ARTIFICIAL INTELLIGENCE. ACTUAL CARDBOARD.</p>
-      <h1 id="title">Ask boldly.<br><em>Get drama.</em></h1>
-      <p class="intro">A cardboard oracle for life's smallest emergencies.</p>
+      <h1 id="title">Small problems.<br><em>Unreasonable stakes.</em></h1>
+      <p class="intro">Ask for dinner ideas. Get the emotional intensity of a man defusing a bomb in a velvet jacket.</p>
     </section>
     <div class="layout">
       <section class="panel chat" aria-labelledby="chat-title">
@@ -31,7 +31,7 @@
           </select></label>
         </div>
         <div id="messages" class="messages" role="log" aria-label="Conversation" tabindex="0">
-          <p class="bubble oracle"><strong>CagePT</strong>Give me a minor problem. I'll give it a third act.</p>
+          <p class="bubble oracle"><strong>CagePT</strong>Tell me what you need. I have one legal pad, three coffees, and a deeply personal grudge against indecision.</p>
         </div>
         <div class="suggestions" aria-label="Try a prompt">
           <button type="button">What should I eat?</button>
@@ -47,14 +47,16 @@
           <div class="voice-controls">
             <button type="button" id="mic" aria-pressed="false">Dictate</button>
             <label><input type="checkbox" id="speak"> Read replies aloud</label>
+            <button type="button" id="replay" disabled>Play last reply</button>
           </div>
           <p class="hint" id="voice-status" role="status"></p>
         </form>
       </section>
       <aside class="panel soundboard" aria-labelledby="sounds-title">
         <div class="panel-head"><h2 id="sounds-title">Soundboard</h2><button type="button" id="stop">Stop audio</button></div>
-        <p class="hint sound-note">Original lines in a generic browser voice, plus synthesized effects.</p>
+        <p class="hint sound-note">Original parody lines in a generic browser voice, plus sound effects.</p>
         <div id="sounds"></div>
+        <audio id="effect-player" controls hidden aria-label="Soundboard audio"></audio>
         <p class="hint sound-note" id="sound-status" role="status"></p>
       </aside>
     </div>
