@@ -1,6 +1,6 @@
 import { composeReply, models } from "./replies.mjs?v=4";
-import { planReply, clipRiff } from "./director.mjs?v=3";
-import { createAudioPicker, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=9";
+import { planReply, clipRiff } from "./director.mjs?v=4";
+import { createAudioPicker, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=10";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
@@ -28,6 +28,7 @@ let muted = false;
 
 // Media stays on Myinstants. Its download filenames can differ from the button IDs.
 const sounds = new Map([
+  ["cage-laugh-12837", "cage-laugh.mp3"],
   ["nicolas-cage-pissed-blood", "pissed-blood-nicolas-cage-best-line-hd.mp3"],
   ["nicholas-cage-fuuuuuuuuck-2866", "nicolas-cage-fuuuuuuuu.mp3"],
   ["im-a-vampire-nic-cage-64400", "im-a-vampire-nic-cage.mp3"],
@@ -141,22 +142,22 @@ function appendClip(input, format, another) {
   const source = document.createElement("a");
   source.href = video
     ? "https://www.youtube.com/watch?v=" + clip.id + "&t=" + clip.start + "s"
-    : "https://www.myinstants.com/en/instant/" + clip.id + "/";
-  source.textContent = video ? "Open full source on YouTube" : "Open on Myinstants";
+    : clip.sourceUrl ?? "https://www.myinstants.com/en/instant/" + clip.id + "/";
+  source.textContent = video ? "Open full source on YouTube" : "Open on " + (clip.provider ?? "Myinstants");
   bubble.append(play, document.createElement("br"), source);
-  if (!video && sounds.has(clip.id)) {
+  if (!video && (clip.audioUrl || sounds.has(clip.id))) {
     const audio = document.createElement("audio");
     audio.controls = true;
     audio.className = "clip-frame";
     audio.style.width = "100%";
     audio.setAttribute("aria-label", clip.label);
     audio.muted = muted;
-    audio.addEventListener("error", () => audio.replaceWith(play), { once: true });
+    audio.addEventListener("error", () => audio.replaceWith(clip.audioUrl ? "Clip unavailable. Try Another take." : play), { once: true });
     audio.addEventListener("play", () => {
       if (audio.paused) return;
       stopClips(audio);
     });
-    audio.src = "https://www.myinstants.com/media/sounds/" + sounds.get(clip.id);
+    audio.src = clip.audioUrl ?? "https://www.myinstants.com/media/sounds/" + sounds.get(clip.id);
     play.replaceWith(audio);
     // Keep play() in the Send gesture. Native controls remain if autoplay is denied.
     if (!muted) audio.play().catch(() => {});
