@@ -36,6 +36,7 @@ body { margin: 0; }
 h1 { margin: 0; font-size: 1.25rem; font-weight: 720; letter-spacing: -.035em; }
 .chat-settings { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .75rem; }
 .model, .hint, footer { color: var(--muted); font-size: .84rem; }
+h1 span { color: #8d5b24; }
 button, select, input { font: inherit; }
 button, select, #prompt { min-height: 44px; color: inherit; border-radius: .6rem; }
 select, #prompt { background: var(--surface); border: 1px solid var(--line); padding: .45rem .7rem; }

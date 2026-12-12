@@ -24,11 +24,11 @@ export function planReply(input, preference, previous) {
 const riffs = {
   "A Vision From Hell": "Raising Arizona? At this hour we’re barely raising an eyebrow.",
   "Alphabetical Order": "Vampire’s Kiss presents a blood feud with the filing cabinet.",
-  "Put the Bunny Back in the Box": "Welcome to Con Hare. The carry-on has ears.",
+  "Put the Bunny Back in the Box": "Con Hare. One passenger, one box, a surprisingly strict carry-on policy.",
   "What a Predicament": "This meeting has become a Face/Off. Please label your face before leaving.",
   "How’d It Get Burned?": "The Wicker Plan is simple. Find the toast. Question everyone.",
-  "Steal the Declaration of Independence": "National Treasure Hunt. First clue, check the drawer where the batteries go to die.",
-  "Snap Out of It": "Moonstruck, with an emphasis on struck.",
+  "Steal the Declaration of Independence": "National Treasure rules apply. The first clue is usually under an old battery.",
+  "Snap Out of It": "Moonstruck. A remarkably direct approach to couples counseling.",
   "Picking Up Diapers": "Raising Arizona. Lowering expectations. Buying diapers.",
   "His Soul Is Still Dancing": "Bad Lieutenant, excellent dance floor attendance.",
   "First Transformation": "Ghost Rider has entered the group chat. The group chat is now on fire.",
@@ -36,7 +36,7 @@ const riffs = {
   "Ordering a Pizza": "Gone in Sixty Slices. Extra cheese is a tactical decision.",
   "You Want This Cake": "The Unbearable Weight of Massive Cake. I’ll need a larger fork.",
   "Open It": "National Treasure rules apply. If it rattles, call it a clue.",
-  "Not the Bees": "The hive has declined to comment. The hive has plenty to say.",
+  "Not the Bees": "A small misunderstanding with a very organized group.",
   "Cage Driving": "The Rock, now with the parking brake off and absolutely no calm.",
 };
 

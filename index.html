@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f6f7">
   <title>CagePT</title>
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script type="module" src="./app.mjs?v=10"></script>
+  <link rel="stylesheet" href="./style.css?v=6">
+  <script type="module" src="./app.mjs?v=11"></script>
 </head>
 <body>
   <main class="frame">
     <section class="chat" aria-labelledby="chat-title">
       <div class="panel-head">
-        <h1 id="chat-title">CagePT</h1>
+        <h1 id="chat-title">Cage<span>PT</span></h1>
         <div class="chat-settings">
           <label class="model">Reply mode
             <select id="mode">
@@ -34,13 +34,13 @@
       </div>
 
       <div id="messages" class="messages" role="log" aria-label="Conversation" tabindex="0">
-        <p class="bubble oracle"><strong>CagePT</strong>Ask a question or request a clip.</p>
+        <p class="bubble oracle"><strong>CagePT</strong>What’s the situation? I can talk it through or find a Cage clip. I tend to overprepare for small problems.</p>
       </div>
 
       <div class="suggestions" id="starters" aria-label="Try a prompt">
-        <button type="button" data-prompt="What should I eat for dinner?">Dinner ideas</button>
+        <button type="button" data-prompt="What should I eat for dinner?">Dinner in 60 seconds</button>
         <button type="button" data-prompt="Show me the bunny in the box">What’s in the box?</button>
-        <button type="button" data-prompt="Let me hear Not the Bees">Not the bees</button>
+        <button type="button" data-prompt="Let me hear Not the Bees">A minor bee situation</button>
       </div>
       <div class="suggestions" id="follow-ups" aria-label="Continue the conversation" hidden></div>
 

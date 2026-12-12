@@ -1,5 +1,5 @@
-import { composeReply, models } from "./replies.mjs?v=3";
-import { planReply, clipRiff } from "./director.mjs?v=1";
+import { composeReply, models } from "./replies.mjs?v=4";
+import { planReply, clipRiff } from "./director.mjs?v=2";
 import { audioClips, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=8";
 
 const byId = id => document.getElementById(id);
