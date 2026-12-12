@@ -1,6 +1,6 @@
 import { composeReply, models } from "./replies.mjs?v=4";
-import { planReply, clipRiff } from "./director.mjs?v=4";
-import { createAudioPicker, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=10";
+import { planReply, clipRiff } from "./director.mjs?v=5";
+import { createAudioPicker, matchClip, videoClips, videoEmbedUrl } from "./clips.mjs?v=11";
 
 const byId = id => document.getElementById(id);
 const messages = byId("messages");
