@@ -1,4 +1,4 @@
-import { audioClips, matchClip, videoClips } from "./clips.mjs?v=8";
+import { audioClips, matchClip, videoClips } from "./clips.mjs?v=9";
 
 const videoRequest = /\b(?:video|movie clip|show me|watch|on screen)\b/i;
 const audioRequest = /\b(?:audio|sound bite|soundboard|let me hear|play me)\b/i;
@@ -32,6 +32,15 @@ const riffs = {
   "Picking Up Diapers": "Raising Arizona. Lowering expectations. Buying diapers.",
   "His Soul Is Still Dancing": "Bad Lieutenant, excellent dance floor attendance.",
   "First Transformation": "Ghost Rider has entered the group chat. The group chat is now on fire.",
+  "That's All You Had to Do": "I made a checklist. It has one item. We’re behind schedule.",
+  "Longlegs": "I’ve decided we can leave the lights on.",
+  "Eat a Peach": "Face/Off. Farmers market edition.",
+  "Cage Drunk": "The bartender has asked me to stop narrating the ice.",
+  "Divorce": "We settled everything except who gets the Declaration of Independence.",
+  "The Tweet": "I’ve given the matter 280 characters of serious thought.",
+  "I'm a Vampire": "The night shift has a very strict dress code.",
+  "Cage Loses It": "The meeting has moved to the parking lot.",
+  "Pissed Blood": "I’m leaving that off the incident report.",
   "A Nice Guy": "A very normal greeting. From a normal distance. With no dramatic lighting.",
   "Ordering a Pizza": "Gone in Sixty Slices. Extra cheese is a tactical decision.",
   "You Want This Cake": "The Unbearable Weight of Massive Cake. I’ll need a larger fork.",
